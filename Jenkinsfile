@@ -1,11 +1,5 @@
 pipeline {
-  agent {
-    docker {
-      image 'mcr.microsoft.com/playwright:v1.56.1-noble'
-      args '-u root:root'
-      reuseNode true
-    }
-  }
+  agent any
 
   options {
     timestamps()
