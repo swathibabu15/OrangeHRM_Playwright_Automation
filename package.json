@@ -1,0 +1,23 @@
+{
+  "name": "orangehrm-playwright-enterprise",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Enterprise-style Playwright JavaScript framework for OrangeHRM demo",
+  "scripts": {
+    "test": "node scripts/prepare.js && playwright test",
+    "test:smoke": "node scripts/prepare.js && playwright test --grep @smoke",
+    "test:regression": "node scripts/prepare.js && playwright test --grep @regression",
+    "test:login": "node scripts/prepare.js && playwright test tests/login.spec.js",
+    "test:modules": "node scripts/prepare.js && playwright test tests/modules.spec.js",
+    "test:chromium": "node scripts/prepare.js && playwright test --project=chromium",
+    "test:firefox": "node scripts/prepare.js && playwright test --project=firefox",
+    "test:webkit": "node scripts/prepare.js && playwright test --project=webkit",
+    "test:headed": "node scripts/prepare.js && playwright test --headed",
+    "test:debug": "playwright test --debug",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.56.1",
+    "dotenv": "^16.6.1"
+  }
+}

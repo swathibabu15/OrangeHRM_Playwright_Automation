@@ -1,0 +1,27 @@
+{
+  "project": "orangehrm-playwright-enterprise",
+  "language": "JavaScript",
+  "framework": "Playwright Test",
+  "test_case_count": 22,
+  "files": [
+    ".env.example",
+    ".github/workflows/playwright.yml",
+    ".gitignore",
+    "Dockerfile",
+    "Jenkinsfile",
+    "README.md",
+    "config/environment.js",
+    "docs/framework-design.md",
+    "docs/jenkins-github-webhook.md",
+    "fixtures/testFixture.js",
+    "package.json",
+    "pages/DashboardPage.js",
+    "pages/LoginPage.js",
+    "playwright.config.js",
+    "scripts/prepare.js",
+    "tests/login.spec.js",
+    "tests/modules.spec.js",
+    "utils/logger.js",
+    "utils/testData.js"
+  ]
+}
