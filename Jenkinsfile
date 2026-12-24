@@ -73,20 +73,26 @@ pipeline {
     }
 
     post {
-        always {
-            junit testResults: 'test-results/junit-results.xml',
-                allowEmptyResults: true
+    always {
 
-            archiveArtifacts artifacts: 'playwright-report/**,test-results/**',
-                allowEmptyArchive: true
-        }
+        junit(
+            testResults: 'test-results/junit-results.xml',
+            allowEmptyResults: true
+        )
 
-        success {
-            echo 'OrangeHRM Playwright tests passed.'
-        }
+        publishHTML(target: [
+            reportDir: 'playwright-report',
+            reportFiles: 'index.html',
+            reportName: 'Playwright HTML Report',
+            keepAll: true,
+            alwaysLinkToLastBuild: true,
+            allowMissing: true
+        ])
 
-        failure {
-            echo 'OrangeHRM Playwright tests failed. Review the reports and traces.'
-        }
+        archiveArtifacts(
+            artifacts: 'playwright-report/**,test-results/**',
+            allowEmptyArchive: true
+        )
     }
+}
 }
