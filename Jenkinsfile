@@ -2,25 +2,9 @@
 pipeline {
     agent any
 
-    options {
-        timestamps()
-        buildDiscarder(logRotator(numToKeepStr: '20'))
-        timeout(time: 30, unit: 'MINUTES')
-    }
-
-    parameters {
-        choice(name: 'TEST_SUITE',
-            choices: ['all', 'smoke', 'login', 'modules'],
-            description: 'Select test suite')
-
-        choice(name: 'BROWSER',
-            choices: ['chromium', 'firefox', 'webkit'],
-            description: 'Browser project')
-    }
-
-    environment {
-        CI = 'true'
-        BASE_URL = 'https://opensource-demo.orangehrmlive.com'
+    // Check GitHub for changes every 5 minutes
+    triggers {
+        pollSCM('H/5 * * * *')
     }
 
     stages {
@@ -31,21 +15,19 @@ pipeline {
             }
         }
 
-        stage('Install dependencies') {
+        stage('Install Dependencies') {
             steps {
-                bat 'node --version'
-                bat 'npm --version'
-                bat 'npm install'
+                bat 'npm ci'
             }
         }
 
-        stage('Install Playwright Browsers') {
+        stage('Install Browsers') {
             steps {
-                bat 'npx playwright install'
+                bat 'npx playwright install chromium'
             }
         }
 
-        stage('Run Playwright tests') {
+        stage('Run Playwright Tests') {
             steps {
                 withCredentials([
                     usernamePassword(
@@ -54,45 +36,35 @@ pipeline {
                         passwordVariable: 'TEST_PASSWORD'
                     )
                 ]) {
-                    script {
-                        def suiteCommand = 'npx playwright test'
-
-                        if (params.TEST_SUITE == 'smoke') {
-                            suiteCommand += ' --grep @smoke'
-                        } else if (params.TEST_SUITE == 'login') {
-                            suiteCommand += ' tests/login.spec.js'
-                        } else if (params.TEST_SUITE == 'modules') {
-                            suiteCommand += ' tests/modules.spec.js'
-                        }
-
-                        bat "node scripts/prepare.js && ${suiteCommand} --project=${params.BROWSER}"
-                    }
+                    bat '''
+                        if not exist test-results mkdir test-results
+                        npx playwright test --project=chromium
+                    '''
                 }
             }
         }
     }
 
     post {
-    always {
+        always {
+            junit(
+                testResults: 'test-results/junit-results.xml',
+                allowEmptyResults: true
+            )
 
-        junit(
-            testResults: 'test-results/junit-results.xml',
-            allowEmptyResults: true
-        )
+            publishHTML(target: [
+                reportDir: 'playwright-report',
+                reportFiles: 'index.html',
+                reportName: 'Playwright HTML Report',
+                keepAll: true,
+                alwaysLinkToLastBuild: true,
+                allowMissing: true
+            ])
 
-        publishHTML(target: [
-            reportDir: 'playwright-report',
-            reportFiles: 'index.html',
-            reportName: 'Playwright HTML Report',
-            keepAll: true,
-            alwaysLinkToLastBuild: true,
-            allowMissing: true
-        ])
-
-        archiveArtifacts(
-            artifacts: 'playwright-report/**,test-results/**',
-            allowEmptyArchive: true
-        )
+            archiveArtifacts(
+                artifacts: 'playwright-report/**,test-results/**',
+                allowEmptyArchive: true
+            )
+        }
     }
-}
 }
