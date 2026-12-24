@@ -1,7 +1,7 @@
 const { test, expect } = require('../fixtures/testFixture');
 const { users } = require('../utils/testData');
 
-test.describe('OrangeHRM - Login functionality', () => {
+test.describe('OrangeHRM -  Login functionality', () => {
   test.beforeEach(async ({ loginPage }) => {
     await loginPage.open();
   });
