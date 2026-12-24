@@ -71,4 +71,10 @@ test.describe('OrangeHRM -  Login functionality', () => {
     await expect(page).toHaveURL(/requestPasswordResetCode/);
     await expect(page.getByRole('heading', { name: /Reset Password/i })).toBeVisible();
   });
+    test('@smoke @regression TC_LOGIN_013 - Invalid username is rejected', async ({ loginPage }) => {
+    await loginPage.login(users.invalidUsername.username, users.invalidUsername.password);
+    await expect(loginPage.invalidCredentialsMessage).toBeVisible();
+    await loginPage.expectLoginPage();
+  });
+
 });
