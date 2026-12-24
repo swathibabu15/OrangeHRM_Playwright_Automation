@@ -3,9 +3,9 @@ pipeline {
     agent any
 
     // Check GitHub for changes every 5 minutes
-    triggers {
+   /* triggers {
         pollSCM('H/5 * * * *')
-    }
+    }*/
 
     stages {
 
