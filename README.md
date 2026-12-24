@@ -98,7 +98,7 @@ Never commit `.env` or real credentials. Use Jenkins Credentials or CI secret st
 | TC_LOGIN_011 | Forgot password link is displayed | regression |
 | TC_LOGIN_012 | Forgot password opens reset page | regression |
 
-### Authenticated module test
+### Authenticated module tests
 
 | ID | Scenario |
 |---|---|
